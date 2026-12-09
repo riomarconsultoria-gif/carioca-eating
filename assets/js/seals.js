@@ -155,7 +155,7 @@ ${S('car', 120, 88, 38, fg, 150, -4)}${S('eat', 120, 120, 38, fg, 126, -4)}
 
   /* laboratório: três estudos da Rota B */
   const studies = [
-    {id:'heritage', title:'Rota B · opção B, placa de letreiro', chosen:true, note:'Escolhido para uso público. Placa verde com contorno ornamental recortado, filete creme, INDICADO POR em arco e Carioca Eating em letreiro script creme. Lembra os letreiros antigos de bar e confeitaria do Rio: funciona na fachada, no vidro e na tela.', svg:() => editorial()},
+    {id:'heritage', title:'Placa de letreiro', chosen:true, note:'Escolhido para uso público. Placa verde com contorno ornamental recortado, filete creme, INDICADO POR em arco e Carioca Eating em letreiro script creme. Lembra os letreiros antigos de bar e confeitaria do Rio: funciona na fachada, no vidro e na tela.', svg:() => editorial()},
     {id:'editorial', title:'Editorial · só tipografia', note:'Pílula verde com o nome em Inter Display Black, como uma assinatura de revista. Ótima no digital; perde presença na fachada.', svg:() => stEditorial()},
     {id:'arquitetonico', title:'Arquitetônico · janela colonial', note:'Topo em arco das janelas do Centro e os Arcos da Lapa na base. Muito carioca, mas pesado para tamanhos pequenos.', svg:() => stArq()}
   ];
