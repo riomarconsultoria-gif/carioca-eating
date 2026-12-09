@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"l":"street","p":0},"geometry":{"type":"LineString","coordinates":[[-74.05117,40.71893],[-74.04964,40.71847]]}},{"type":"Feature","properties":{"l":"street","p":0},"geometry":{"type":"LineString","coordinates":[[-74.04929,40.7191],[-74.05083,40.71958]]}}]}

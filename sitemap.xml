@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Prévia: URLs planejadas trocam para /rio/<bairro>, /mundo/<cidade>, /restaurante/<slug> no lançamento -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cariocaeating.example/index.html</loc></url>
+  <url><loc>https://cariocaeating.example/explorar.html</loc></url>
+  <url><loc>https://cariocaeating.example/destino.html#paris</loc></url>
+  <url><loc>https://cariocaeating.example/sobre.html</loc></url>
+  <url><loc>https://cariocaeating.example/parceiros.html</loc></url>
+  <url><loc>https://cariocaeating.example/privacidade.html</loc></url>
+</urlset>

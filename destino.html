@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-motion>
+<head>
+<meta charset="utf-8">
+<script>/* o conteúdo desta página é montado pelos scripts: fica oculto só até eles rodarem (máx. 1,2 s), sem salto de layout */document.documentElement.classList.add("js-wait");setTimeout(function(){document.documentElement.classList.remove("js-wait")},1200)</script>
+<style>.js-wait main{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destinos da Vic · Carioca Eating</title>
+<meta name="claude:search" content="Guia de cidade do Carioca Eating: cabeçalho com carimbo de passaporte, atlas ilustrado interativo da cidade com troca animada de destino, lista de restaurantes e bloco de reservas de viagem. Estilo de passaporte e cartão-postal.">
+<meta name="description" content="Guia de cidade da Carioca Eating: mapa ilustrado, carimbo de passaporte e onde a Vic comeu.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cariocaeating.example/destinos">
+<meta property="og:title" content="Destinos da Vic · Carioca Eating"><meta property="og:description" content="Guia de cidade da Carioca Eating: mapa ilustrado, carimbo de passaporte e onde a Vic comeu."><meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23CC432D'/%3E%3Cpath d='M19.5 9.2A11 11 0 1 0 19.5 30.8M23 11h11M23 29h11M21.5 20q3-4 6 0t6 0' fill='none' stroke='white' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="destino">
+<main id="main">
+
+<section class="page-head" style="padding-bottom:36px"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end">
+  <div><nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="index.html#atlas">Destinos</a><span aria-hidden="true">/</span><span id="d-ctry"></span><span aria-hidden="true" id="d-sep">/</span><span id="d-crumb"></span></nav>
+  <p class="kicker" id="d-country"></p><h1 id="d-h"></h1><p class="lead" id="d-lead"></p></div>
+  <div class="d-badge"><div class="d-port"><img id="d-photo" src="assets/img/hl/rio.jpg" alt="" width="108" height="108"></div><div id="d-stamp" aria-hidden="true"></div><a class="btn btn--sm btn--ghost" id="d-atlas-link" href="index.html#atlas">Abrir no atlas da home</a></div>
+</div></section>
+<section><div id="d-atlas"></div></section>
+<section class="sec"><div class="wrap">
+  <div class="sec__head"><h2 id="d-list-h">Onde eu comi</h2><p class="lead">As fichas desta cidade, com o que pedir e o Reel.</p></div>
+  <div class="grid-cards" id="d-grid"></div>
+</div></section>
+<section class="sec d-aff" id="d-aff-sec" style="background:var(--green);color:#f3eee3"><div class="wrap d-aff__g">
+  <div><span class="kicker" style="color:var(--sun)">Para a viagem · espaço comercial</span><h2 id="d-aff-h">Onde ficar e o que fazer</h2><p style="color:rgba(243,238,227,.85);margin-top:12px">Hospedagem, passeios e experiências com links de parceiros de viagem. Quando existir, cada link vem marcado como comercial. Nenhum parceiro foi fechado ainda.</p></div>
+  <div class="aff" id="d-aff"></div>
+</div></section>
+</main>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/Flip.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/CustomEase.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seals.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/discover.js"></script>
+<script src="assets/js/scenes.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/js/land.js"></script>
+<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+<script src="assets/vendor/maplibre-gl.js"></script>
+<script src="assets/js/flatmap.js"></script>
+<script src="assets/js/atlas.js"></script>
+<script src="assets/js/destino.js"></script>
+</body>
+</html>

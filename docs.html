@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-motion>
+<head>
+<meta charset="utf-8">
+<script>/* o conteúdo desta página é montado pelos scripts: fica oculto só até eles rodarem (máx. 1,2 s), sem salto de layout */document.documentElement.classList.add("js-wait");setTimeout(function(){document.documentElement.classList.remove("js-wait")},1200)</script>
+<style>.js-wait main{visibility:hidden}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação técnica · Carioca Eating</title>
+<meta name="claude:search" content="documentação técnica arquitetura cms seo testes">
+<meta name="description" content="Arquitetura, dados, CMS, SEO, testes e pendências da prévia da Carioca Eating.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://cariocaeating.example/docs">
+<meta property="og:title" content="Documentação técnica · Carioca Eating"><meta property="og:description" content="Arquitetura, dados, CMS, SEO, testes e pendências da prévia da Carioca Eating."><meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F3EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23CC432D'/%3E%3Cpath d='M19.5 9.2A11 11 0 1 0 19.5 30.8M23 11h11M23 29h11M21.5 20q3-4 6 0t6 0' fill='none' stroke='white' stroke-width='4.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="" data-private>
+<main id="main">
+
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Você está em"><a href="bastidores.html">Bastidores</a><span aria-hidden="true">/</span><span>Documentação</span></nav><p class="eyebrow">Documento interno · Riomar</p><h1>Como esta prévia foi feita e o que falta para o lançamento</h1><p class="lead">Para a Vic e para quem for continuar o projeto.</p></div></header>
+<section class="sec"><div class="wrap prose">
+<nav class="toc box" aria-label="Neste documento"><a href="#arq">Arquitetura</a><a href="#dados">Dados</a><a href="#cms">CMS</a><a href="#seo">SEO</a><a href="#perf">Desempenho e acessibilidade</a><a href="#demo">O que é demonstração</a><a href="#faltam">Materiais que faltam</a><a href="#testes">Testes executados</a></nav>
+<h2 id="arq">Arquitetura</h2>
+<p><b>Agora, na prévia:</b> HTML, CSS e JavaScript sem bibliotecas. O atlas é um SVG em 2,5D desenhado em código: o litoral, os bairros e os restaurantes usam coordenadas reais, convertidas para metros, e as ilustrações (Cristo, Pão de Açúcar, bondinho, barcos, prédios, árvores) ficam por cima em vista lateral. Isso deixa a prévia leve, abre em qualquer celular e não depende de chave de mapa.</p>
+<p><b>No lançamento:</b> Next.js com geração estática por página, MapLibre GL para a “vista precisa” com tiles vetoriais (MapTiler ou Protomaps) e o atlas ilustrado mantido em SVG. React Three Fiber entra só se a Vic quiser cenas em 3D de verdade nas cidades internacionais, carregado sob demanda e com o SVG como reserva.</p>
+<table class="t"><thead><tr><th>Peça</th><th>Responsabilidade</th></tr></thead><tbody>
+<tr><td>Next.js</td><td>Páginas, rotas amigáveis, sitemap, metadados, imagens otimizadas</td></tr>
+<tr><td>MapLibre GL</td><td>Vista cartográfica precisa, clusters em escala real, rotas</td></tr>
+<tr><td>Atlas SVG</td><td>Cenas ilustradas, câmera, zoom progressivo, transição de viagem e carimbo</td></tr>
+<tr><td>Sanity ou Supabase</td><td>Conteúdo editável pela Vic: fichas, guias, parceiros</td></tr>
+<tr><td>Plausible ou GA4</td><td>Métricas reais para o mídia kit (cliques em rota, reserva e Reel)</td></tr>
+</tbody></table>
+<h2 id="dados">Dados e estrutura de conteúdo</h2>
+<p><b>Restaurante:</b> id, nome, cidade, país, bairro, endereço, latitude e longitude, cozinha, ocasiões, faixa de preço, o que pedir, comentário da Vic, data da visita, link do Reel, fotos, horário, reserva, selo (editorial ou parceiro), parceiro sim ou não, status (rascunho, revisão, publicado).</p>
+<p><b>Destino:</b> id, cidade, país, coordenadas, cor do carimbo, texto de abertura, cena ilustrada disponível ou não.</p>
+<p><b>Guias</b> são consultas, não páginas escritas à mão: bairro, cozinha, ocasião e cidade geram a lista sozinhos, como em <a class="link" href="explorar.html#bairro-botafogo">Restaurantes em Botafogo</a>.</p>
+<h2 id="cms">CMS e fluxo do Reel</h2>
+<ol><li>A Vic cola o link do Reel no painel e preenche nome, bairro, cozinha, preço, o que pedir e comentário.</li><li>O sistema cria um rascunho com o Reel incorporado pelo embed oficial do Instagram. Nada é raspado.</li><li>A Riomar confere endereço e coordenadas e passa para “Em revisão”.</li><li>A Vic aprova e a ficha vai ao ar, já no mapa, nos guias e no sitemap.</li></ol>
+<p>Parceiros pagos têm um campo próprio e sempre exibem “Conteúdo comercial”. Um parceiro nunca vira indicação editorial por pagamento.</p>
+<h2 id="seo">SEO</h2>
+<ul><li>URLs como /rio/botafogo, /rio/cozinha/italianos, /mundo/paris e /restaurante/nome-do-lugar.</li><li>Schema.org Restaurant em cada ficha, WebSite com busca na home, BreadcrumbList nos guias.</li><li>Sitemap gerado a cada publicação e canonical em todas as páginas.</li><li>Títulos no formato das buscas reais: “Onde comer em Botafogo”, “Restaurantes italianos no Rio”.</li><li><b>Esta prévia está com noindex</b> e robots.txt bloqueando tudo, para não aparecer no Google antes da aprovação.</li></ul>
+<p>Potencial de 150 a 400 mil buscas por mês: hipótese, ainda não medida.</p>
+<h2 id="perf">Desempenho e acessibilidade</h2>
+<ul><li>Animações do atlas param fora da tela, com o botão de pausa e com “reduzir movimento” ligado no aparelho.</li><li>Vista cartográfica simples como alternativa leve.</li><li>Mapa operável por teclado: setas movem, + e − dão zoom, 0 volta ao início, Esc fecha a ficha, PageUp e PageDown trocam o destino.</li><li>Lista sincronizada com o mapa, para quem prefere ler.</li><li>Transição de viagem pode ser pulada a qualquer momento.</li></ul>
+<h2 id="demo">O que é demonstração nesta prévia</h2>
+<ul><li>As 21 fichas são modelos: nomes genéricos, sem endereço, sem comentário e sem preço real.</li><li>As frases em primeira pessoa aguardam aprovação da Vic.</li><li>Selos, mockups, parceiro patrocinado, mídia kit e painel de conteúdo são demonstrações.</li><li>Newsletter e contato não enviam nada.</li><li>Os 7 Reels são links reais da Vic, ainda sem ligação com um restaurante.</li><li>As fotos são recortes dos prints do Instagram, em baixa resolução.</li></ul>
+<h2 id="faltam">Materiais reais que faltam</h2>
+<ol><li>Imagem de referência do mapa que a Vic tinha em mente.</li><li>Lista dos restaurantes indicados, com bairro e o que pedir.</li><li>Qual Reel corresponde a qual restaurante.</li><li>Fotos em alta resolução (dela e dos pratos).</li><li>Confirmação das cidades visitadas.</li><li>Texto do “Prazer, eu sou a Vic” na voz dela.</li><li>Domínio do site.</li><li>Aprovação da Rota B dos selos.</li></ol>
+<h2 id="testes">Testes executados</h2>
+<div id="test-report"><table class="t"><thead><tr><th>Teste</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>12 páginas em 1440, 1024, 768 (toque) e 390 (toque): erros de console e rolagem lateral</td><td>48 de 48 sem erro e sem rolagem lateral</td></tr>
+<tr><td>Salto de layout (CLS) em home, explorar, ficha, destino, passaporte e sobre</td><td>0 em todas</td></tr>
+<tr><td>Peso da home no primeiro carregamento</td><td>0,85 MB; as ilustrações do atlas e dos cartões só baixam perto da tela</td></tr>
+<tr><td>Atlas: zoom em três níveis, bairro, ficha, viagem até Paris, globo com agrupamento, tela cheia e Esc</td><td>Funcionando</td></tr>
+<tr><td>Atlas no celular: tela cheia, folha inferior em três alturas pela alça</td><td>Funcionando</td></tr>
+<tr><td>Passaporte, roteiro com mapa e link do Google Maps, Me surpreenda, busca global com setas e Enter</td><td>Funcionando, salvo só neste navegador</td></tr>
+<tr><td>Reduzir movimento ligado</td><td>Conteúdo visível, animações do GSAP desligadas</td></tr>
+<tr><td>Teclado: link de pular para o conteúdo primeiro, foco visível em menus e botões</td><td>Funcionando</td></tr>
+<tr><td>Não testado</td><td>Safari real no iPhone, leitores de tela, conexões lentas</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/Flip.min.js"></script>
+<script src="assets/vendor/SplitText.min.js"></script>
+<script src="assets/vendor/CustomEase.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/seals.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/discover.js"></script>
+</body>
+</html>
